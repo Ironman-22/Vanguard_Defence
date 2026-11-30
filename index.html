@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vanguard Defence Systems — Autonomous Aerial Platforms for Government &amp; Defence</title>
+  <meta name="description" content="Mission-critical unmanned aerial systems engineered exclusively for verified government ministries, armed forces, and sovereign defence agencies.">
+  <meta name="theme-color" content="#05080d">
+
+  <!-- Local Three.js import map for optional 3D / Fallback 2 inspection mode -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./scripts/vendor/three.module.js",
+      "three/addons/": "./scripts/vendor/addons/"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- =====================================================================
+       Sticky Navigation Bar (Transparent-to-Solid on Scroll)
+       ===================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <!-- Logo & Company Name Placeholder -->
+      <a class="brand" href="#home" aria-label="Vanguard Defence Systems Home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L3 10l9 3 9-3-9-8z"/>
+            <path d="M12 13v9"/>
+            <path d="M7 18l5 4 5-4"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Vanguard Defence</span>
+          <span class="brand__sub">Autonomous Systems Division</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link is-active" href="#home" data-nav-link>Home</a></li>
+          <li class="nav-dropdown" data-nav-dropdown>
+            <button
+              class="nav-link nav-dropdown__btn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="nav-products-menu"
+              data-dropdown-trigger
+            >
+              Products <span aria-hidden="true">▾</span>
+            </button>
+            <div class="nav-dropdown__panel nav-dropdown__panel--mega" id="nav-products-menu" data-dropdown-panel hidden></div>
+          </li>
+          <li class="nav-dropdown" data-nav-dropdown>
+            <button
+              class="nav-link nav-dropdown__btn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="nav-serve-menu"
+              data-dropdown-trigger
+            >
+              Who We Serve <span aria-hidden="true">▾</span>
+            </button>
+            <div class="nav-dropdown__panel" id="nav-serve-menu" data-dropdown-panel hidden></div>
+          </li>
+          <li><a class="nav-link" href="#how-it-works" data-nav-link>How It Works</a></li>
+          <li><a class="nav-link" href="#simulation" data-nav-link>Simulation</a></li>
+          <li><a class="nav-link" href="#compliance" data-nav-link>Compliance</a></li>
+          <li><a class="nav-link" href="#contact" data-nav-link>Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn--primary btn--sm" href="#contact">Request Official Contact</a>
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer__backdrop" data-drawer-close></div>
+    <div class="mobile-drawer__panel" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+      <div>
+        <div class="mobile-drawer__header">
+          <span class="brand__name">Vanguard Defence</span>
+          <button class="modal__close" type="button" data-drawer-close aria-label="Close navigation menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+        <ul class="mobile-drawer__list">
+          <li><a class="mobile-drawer__link" href="#home" data-drawer-link>Home</a></li>
+          <li>
+            <button
+              class="mobile-drawer__link mobile-accordion-btn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="mobile-products-acc"
+              data-accordion-trigger
+            >
+              <span>Products (11 Drones)</span>
+              <span aria-hidden="true">▾</span>
+            </button>
+            <div class="mobile-accordion-panel" id="mobile-products-acc" hidden>
+              <ul class="mobile-sublist" id="mobile-products-list"></ul>
+            </div>
+          </li>
+          <li>
+            <button
+              class="mobile-drawer__link mobile-accordion-btn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="mobile-serve-acc"
+              data-accordion-trigger
+            >
+              <span>Who We Serve (7 Forces)</span>
+              <span aria-hidden="true">▾</span>
+            </button>
+            <div class="mobile-accordion-panel" id="mobile-serve-acc" hidden>
+              <ul class="mobile-sublist" id="mobile-serve-list"></ul>
+            </div>
+          </li>
+          <li><a class="mobile-drawer__link" href="#how-it-works" data-drawer-link>How It Works</a></li>
+          <li><a class="mobile-drawer__link" href="#simulation" data-drawer-link>Simulation</a></li>
+          <li><a class="mobile-drawer__link" href="#compliance" data-drawer-link>Compliance</a></li>
+          <li><a class="mobile-drawer__link" href="#contact" data-drawer-link>Contact</a></li>
+        </ul>
+      </div>
+      <div class="mobile-drawer__footer">
+        <a class="btn btn--primary" href="#contact" data-drawer-link>Request Official Contact</a>
+        <p class="mobile-drawer__notice">
+          B2G / Defence procurement only. Sales are strictly limited to verified government and military entities.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- ===================================================================
+         HERO SECTION WITH 360-DEGREE INTERACTIVE DRONE VIEWER
+         =================================================================== -->
+    <section class="hero" id="home" aria-label="Interactive 360-degree Unmanned System Showcase">
+      <div class="hero__grid" aria-hidden="true"></div>
+
+      <div class="container hero__telemetry">
+        <span class="hero__status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>B2G / Defence Authorized Channel Only</span>
+        </span>
+        <span id="viewer-mode-label">360° Turntable · Studio Inspect</span>
+      </div>
+
+      <div class="viewer-stage">
+        <div
+          class="viewer-box"
+          id="hero-viewer"
+          tabindex="0"
+          role="region"
+          aria-label="Interactive 360-degree aircraft viewer. Use left and right arrow keys to rotate, plus and minus keys to zoom, and Space to toggle rotation."
+        >
+          <div class="viewer-spotlight" aria-hidden="true"></div>
+          <div class="viewer-floor" aria-hidden="true"></div>
+
+          <!-- Primary 2D Canvas Renderer (Image-Sequence Turntable / Cross-Fade Fallback 1) -->
+          <canvas class="viewer-canvas" id="viewer-canvas" aria-hidden="true"></canvas>
+
+          <!-- Optional 3D WebGL Renderer (Three.js GLB / Procedural Fallback 2) -->
+          <div class="viewer-webgl" id="viewer-webgl" hidden></div>
+
+          <!-- Frame Preload Progress Indicator -->
+          <div class="viewer-loader" id="viewer-loader" role="status" aria-live="polite">
+            <span class="viewer-loader__label" id="viewer-loader-text">Initializing 360° Airframe · 0%</span>
+            <div class="viewer-loader__track">
+              <div class="viewer-loader__fill" id="viewer-loader-fill"></div>
+            </div>
+          </div>
+
+          <!-- Interaction Hint (Fades out after first user interaction) -->
+          <div class="viewer-hint" id="viewer-hint" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12a9 9 0 1 1-9-9"/>
+              <polyline points="21 3 21 9 15 9"/>
+            </svg>
+            <span>Drag to rotate 360°</span>
+          </div>
+
+          <!-- Viewer HUD Controls -->
+          <div class="viewer-hud" role="toolbar" aria-label="360-degree viewer controls">
+            <button
+              class="hud-btn is-active"
+              id="viewer-play-toggle"
+              type="button"
+              aria-label="Pause automatic rotation"
+              aria-pressed="true"
+            >
+              <svg id="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16"/>
+                <rect x="14" y="4" width="4" height="16"/>
+              </svg>
+              <svg id="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" hidden aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4"/>
+              </svg>
+              <span id="viewer-play-label">Pause</span>
+            </button>
+
+            <span class="hud-divider" aria-hidden="true"></span>
+
+            <button class="hud-btn" id="viewer-zoom-out" type="button" aria-label="Zoom out">−</button>
+            <button class="hud-btn" id="viewer-zoom-in" type="button" aria-label="Zoom in">+</button>
+            <button class="hud-btn" id="viewer-reset" type="button" aria-label="Reset camera view">Reset</button>
+
+            <span class="hud-divider" aria-hidden="true"></span>
+
+            <button
+              class="hud-btn"
+              id="viewer-mode-toggle"
+              type="button"
+              aria-label="Switch to interactive 3D orbit view"
+              aria-pressed="false"
+            >
+              3D Orbit
+            </button>
+
+            <span class="hud-readout" id="viewer-angle-readout" aria-live="off">AZM 040° · 1.0×</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__content">
+        <div class="container hero__grid-row">
+          <div>
+            <div class="hero__eyebrow">Sovereign Unmanned Aviation</div>
+            <h1 class="hero__title">Advanced Unmanned Systems for National Defence</h1>
+            <p class="hero__subtitle">
+              Strategic, tactical, and maritime aerial platforms built exclusively for vetted defence ministries and government security forces.
+            </p>
+          </div>
+          <div class="hero__cta-block">
+            <div class="hero__cta-buttons">
+              <a class="btn btn--outline" href="#simulation">View Live Simulation</a>
+              <a class="btn btn--primary" href="#contact">Request Official Contact</a>
+            </div>
+            <p class="hero__notice">
+              Sales are restricted to authorized defence and government entities. All enquiries are verified.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDER 1: WHO WE SERVE
+         =================================================================== -->
+    <section class="section" id="who-we-serve" aria-labelledby="heading-serve">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__copy">
+            <span class="section-kicker">Authorized Operational Domains</span>
+            <h2 class="section-title" id="heading-serve">Who We Serve</h2>
+            <p class="section-desc">
+              Dedicated unmanned aircraft architectures supporting sovereign commands across land, sea, air, and national emergency infrastructure.
+            </p>
+          </div>
+          <div class="carousel-controls" id="serve-slider-controls">
+            <button class="carousel-btn" id="serve-prev" type="button" aria-label="Previous operational domain">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="15 18 9 12 15 6"/>
+              </svg>
+            </button>
+            <button class="carousel-btn" id="serve-next" type="button" aria-label="Next operational domain">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="carousel carousel--serve reveal"
+          id="serve-carousel"
+          tabindex="0"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Defence and Government Sectors Served"
+        >
+          <div class="carousel__viewport" data-carousel-viewport>
+            <div class="carousel__track" data-carousel-track>
+              <!-- Slide 1: Army -->
+              <article class="carousel__slide" aria-label="Army">
+                <div class="sector-card sector-card--interactive" tabindex="0" role="button" data-force-card="army">
+                  <div class="sector-card__media">
+                    <img
+                      src="./assets/images/serve-army.webp"
+                      alt="Army personnel launching a hand-held tactical reconnaissance unmanned aircraft at twilight"
+                      width="1200"
+                      height="750"
+                      loading="lazy"
+                    >
+                    <div class="sector-card__scrim" aria-hidden="true"></div>
+                    <span class="sector-card__index">01 / ARMY</span>
+                  </div>
+                  <div class="sector-card__body">
+                    <h3 class="sector-card__title">Army</h3>
+                    <p class="sector-card__desc">
+                      Front-line observation, small-team scouting, and autonomous resupply to remote ground posts.
+                    </p>
+                    <div class="sector-card__tags">
+                      <span class="tag">VG Sentinel</span>
+                      <span class="tag">VG Falcon</span>
+                      <span class="tag">VG Carrier</span>
+                    </div>
+                    <span class="sector-card__cta">Explore Army Systems →</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Slide 2: Navy -->
+              <article class="carousel__slide" aria-label="Navy">
+                <div class="sector-card sector-card--interactive" tabindex="0" role="button" data-force-card="navy">
+                  <div class="sector-card__media">
+                    <img
+                      src="./assets/images/serve-navy.webp"
+                      alt="Naval surface vessel and carrier flight operations in open maritime theatre"
+                      width="1200"
+                      height="750"
+                      loading="lazy"
+                    >
+                    <div class="sector-card__scrim" aria-hidden="true"></div>
+                    <span class="sector-card__index">02 / NAVY</span>
+                  </div>
+                  <div class="sector-card__body">
+                    <h3 class="sector-card__title">Navy</h3>
+                    <p class="sector-card__desc">
+                      Coastal and offshore patrol alongside compact ship-launched vertical observation.
+                    </p>
+                    <div class="sector-card__tags">
+                      <span class="tag">VG Marlin</span>
+                      <span class="tag">VG SkyLift</span>
+                      <span class="tag">VG Sentinel</span>
+                    </div>
+                    <span class="sector-card__cta">Explore Naval Systems →</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Slide 3: Air Force -->
+              <article class="carousel__slide" aria-label="Air Force">
+                <div class="sector-card sector-card--interactive" tabindex="0" role="button" data-force-card="air-force">
+                  <div class="sector-card__media">
+                    <img
+                      src="./assets/images/serve-air-force.webp"
+                      alt="High-altitude unmanned surveillance aircraft in flight over arid operational range"
+                      width="1200"
+                      height="750"
+                      loading="lazy"
+                    >
+                    <div class="sector-card__scrim" aria-hidden="true"></div>
+                    <span class="sector-card__index">03 / AIR FORCE</span>
+                  </div>
+                  <div class="sector-card__body">
+                    <h3 class="sector-card__title">Air Force</h3>
+                    <p class="sector-card__desc">
+                      Wide-area high-altitude monitoring and continuous airbase airspace protection.
+                    </p>
+                    <div class="sector-card__tags">
+                      <span class="tag">VG Condor</span>
+                      <span class="tag">VG Aegis</span>
+                      <span class="tag">VG Sentinel</span>
+                    </div>
+                    <span class="sector-card__cta">Explore Air Force Systems →</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Slide 4: Border Security Forces -->
+              <article class="carousel__slide" aria-label="Border Security Forces">
+                <div class="sector-card sector-card--interactive" tabindex="0" role="button" data-force-card="border-security">
+                  <div class="sector-card__media">
+                    <img
+                      src="./assets/images/serve-border.webp"
+                      alt="Unmanned border surveillance aircraft positioned on airfield tarmac"
+                      width="1200"
+                      height="750"
+                      loading="lazy"
+                    >
+                    <div class="sector-card__scrim" aria-hidden="true"></div>
+                    <span class="sector-card__index">04 / BORDER SECURITY</span>
+                  </div>
+                  <div class="sector-card__body">
+                    <h3 class="sector-card__title">Border Security</h3>
+                    <p class="sector-card__desc">
+                      Continuous day-and-night perimeter monitoring and early intrusion detection across sovereign frontiers.
+                    </p>
+                    <div class="sector-card__tags">
+                      <span class="tag">VG Sentinel</span>
+                      <span class="tag">VG Condor</span>
+                      <span class="tag">VG Aegis</span>
+                    </div>
+                    <span class="sector-card__cta">Explore Border Systems →</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Slide 5: Special Forces -->
+              <article class="carousel__slide" aria-label="Special Forces">
+                <div class="sector-card sector-card--interactive" tabindex="0" role="button" data-force-card="special-forces">
+                  <div class="sector-card__media">
+                    <img
+                      src="./assets/images/serve-special-forces.webp"
+                      alt="Special operations team conducting night tactical operations under low-light optics"
+                      width="1200"
+                      height="750"
+                      loading="lazy"
+                    >
+                    <div class="sector-card__scrim" aria-hidden="true"></div>
+                    <span class="sector-card__index">05 / SPECIAL FORCES</span>
+                  </div>
+                  <div class="sector-card__body">
+                    <h3 class="sector-card__title">Special Forces</h3>
+                    <p class="sector-card__desc">
+                      Discreet close-range observation, biomimetic flight, and interior site scouting.
+                    </p>
+                    <div class="sector-card__tags">
+                      <span class="tag">VG Falcon</span>
+                      <span class="tag">VG Raptor</span>
+                      <span class="tag">VG ShadowHound</span>
+                    </div>
+                    <span class="sector-card__cta">Explore Special Ops Systems →</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Slide 6: Disaster Response Agencies -->
+              <article class="carousel__slide" aria-label="Disaster Response Agencies">
+                <div class="sector-card sector-card--interactive" tabindex="0" role="button" data-force-card="disaster-response">
+                  <div class="sector-card__media">
+                    <img
+                      src="./assets/images/serve-disaster.webp"
+                      alt="Search and rescue aviation unit performing coastal emergency response demonstration"
+                      width="1200"
+                      height="750"
+                      loading="lazy"
+                    >
+                    <div class="sector-card__scrim" aria-hidden="true"></div>
+                    <span class="sector-card__index">06 / DISASTER RESPONSE</span>
+                  </div>
+                  <div class="sector-card__body">
+                    <h3 class="sector-card__title">Disaster Response</h3>
+                    <p class="sector-card__desc">
+                      Rapid search-and-rescue localization and emergency supply delivery in disaster zones.
+                    </p>
+                    <div class="sector-card__tags">
+                      <span class="tag">VG SkyLift</span>
+                      <span class="tag">VG Carrier</span>
+                      <span class="tag">VG Sentinel</span>
+                    </div>
+                    <span class="sector-card__cta">Explore Relief Systems →</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Slide 7: Defence R&D Organizations -->
+              <article class="carousel__slide" aria-label="Defence R&amp;D Organizations">
+                <div class="sector-card sector-card--interactive" tabindex="0" role="button" data-force-card="defence-rd">
+                  <div class="sector-card__media">
+                    <img
+                      src="./assets/images/serve-rd.webp"
+                      alt="High-altitude unmanned research airframe undergoing ground instrumentation inspection"
+                      width="1200"
+                      height="750"
+                      loading="lazy"
+                    >
+                    <div class="sector-card__scrim" aria-hidden="true"></div>
+                    <span class="sector-card__index">07 / DEFENCE R&amp;D</span>
+                  </div>
+                  <div class="sector-card__body">
+                    <h3 class="sector-card__title">Defence R&amp;D</h3>
+                    <p class="sector-card__desc">
+                      Modular aerial, biomimetic, and legged platforms for testing, evaluation, and custom development.
+                    </p>
+                    <div class="sector-card__tags">
+                      <span class="tag">VG Raptor</span>
+                      <span class="tag">VG Mantis</span>
+                      <span class="tag">VG ShadowHound</span>
+                    </div>
+                    <span class="sector-card__cta">Explore R&amp;D Platforms →</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="carousel__footer">
+            <div class="carousel__dots" data-carousel-dots aria-label="Operational domain slide selector"></div>
+            <span class="carousel__counter" data-carousel-counter>01 / 07</span>
+          </div>
+        </div>
+
+        <!-- Force Detail Page Panel (Expanded when a force is clicked) -->
+        <div id="force-detail-root" hidden></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         FEATURE 1 & 2: 10-DRONE TYPES SLIDESHOW WITH 360° VIEWERS
+         =================================================================== -->
+    <section class="section section--alt" id="portfolio" aria-labelledby="heading-portfolio">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__copy">
+            <span class="section-kicker">Interactive Platform Architecture</span>
+            <h2 class="section-title" id="heading-portfolio">Drone Portfolio</h2>
+            <p class="section-desc">
+              Explore eleven unmanned system classes in interactive 360° studio inspection. Detailed technical dossiers are shared strictly under verified government channels.
+            </p>
+          </div>
+        </div>
+
+        <div id="drone-slideshow-root" class="reveal"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TASK 4: COMPARE PLATFORMS & FIND MY DRONE ADVISOR
+         =================================================================== -->
+    <section class="section" id="compare-advisor" aria-labelledby="heading-compare-advisor">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__copy">
+            <span class="section-kicker">Procurement Selection Tools</span>
+            <h2 class="section-title" id="heading-compare-advisor">Compare &amp; Platform Advisor</h2>
+            <p class="section-desc">
+              Evaluate up to three unmanned systems side by side or answer three mission questions to pre-populate your official enquiry.
+            </p>
+          </div>
+        </div>
+
+        <div class="extras-stack reveal">
+          <div id="compare-root"></div>
+          <div id="finder-root"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         FEATURE 3: "HOW A DRONE WORKS" INTERACTIVE SIMULATION
+         =================================================================== -->
+    <section class="section" id="how-it-works" aria-labelledby="heading-how-it-works">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__copy">
+            <span class="section-kicker">Avionics &amp; Flight Mechanics</span>
+            <h2 class="section-title" id="heading-how-it-works">How a Drone Works</h2>
+            <p class="section-desc">
+              Command an interactive surveillance quadcopter to observe rotor-mixing physics, attitude stabilization, sensor telemetry, and gimbal compensation live.
+            </p>
+          </div>
+        </div>
+
+        <div id="how-it-works-root" class="reveal"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         FEATURE 4: LIVE MISSION SIMULATION (DEFENCE DRONE PROJECT)
+         =================================================================== -->
+    <section class="section section--alt" id="simulation" aria-labelledby="heading-simulation">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__copy">
+            <span class="section-kicker">Tactical Operations Sandbox</span>
+            <h2 class="section-title" id="heading-simulation">Live Mission Simulation</h2>
+            <p class="section-desc">
+              Real-time browser-based border, coastal, search-and-rescue, and autonomous logistics demonstration with multi-platform tasking and swarm area partitioning.
+            </p>
+          </div>
+        </div>
+
+        <div id="mission-sim-root" class="reveal"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDER 3 (OPTIONAL): WHY CHOOSE US
+         =================================================================== -->
+    <section class="section" id="advantages" aria-labelledby="heading-why">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__copy">
+            <span class="section-kicker">Engineering Assurance</span>
+            <h2 class="section-title" id="heading-why">Why Government Agencies Partner With Us</h2>
+            <p class="section-desc">
+              Designed from the ground up for sovereign supply-chain security, resilient communications, and lifetime fleet readiness.
+            </p>
+          </div>
+          <div class="carousel-controls">
+            <button class="carousel-btn" id="why-prev" type="button" aria-label="Previous engineering pillar">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="15 18 9 12 15 6"/>
+              </svg>
+            </button>
+            <button class="carousel-btn" id="why-next" type="button" aria-label="Next engineering pillar">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="carousel carousel--why reveal"
+          id="why-carousel"
+          tabindex="0"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Core Institutional Advantages"
+        >
+          <div class="carousel__viewport" data-carousel-viewport>
+            <div class="carousel__track" data-carousel-track>
+              <article class="carousel__slide">
+                <div class="pillar-card">
+                  <span class="pillar-card__icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M12 2l8 4v6c0 5.5-3.4 9.7-8 11-4.6-1.3-8-5.5-8-11V6l8-4z"/>
+                      <path d="M9 12l2 2 4-4"/>
+                    </svg>
+                  </span>
+                  <h3 class="pillar-card__title">Indigenous Design</h3>
+                  <p class="pillar-card__desc">
+                    Full airframe, flight-control, and mission-software provenance engineered under audited domestic supply-chain controls.
+                  </p>
+                </div>
+              </article>
+
+              <article class="carousel__slide">
+                <div class="pillar-card">
+                  <span class="pillar-card__icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <rect x="3" y="11" width="18" height="10" rx="2"/>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                    </svg>
+                  </span>
+                  <h3 class="pillar-card__title">Secure Communications</h3>
+                  <p class="pillar-card__desc">
+                    Hardened multi-link telemetry architectures incorporating government-compliant encryption and resilient anti-jamming profiles.
+                  </p>
+                </div>
+              </article>
+
+              <article class="carousel__slide">
+                <div class="pillar-card">
+                  <span class="pillar-card__icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <circle cx="12" cy="12" r="9"/>
+                      <path d="M12 7v5l3 3"/>
+                    </svg>
+                  </span>
+                  <h3 class="pillar-card__title">Field-Tested Reliability</h3>
+                  <p class="pillar-card__desc">
+                    Validated across extreme thermal, high-altitude, and maritime salt-fog conditions to sustain high mission availability.
+                  </p>
+                </div>
+              </article>
+
+              <article class="carousel__slide">
+                <div class="pillar-card">
+                  <span class="pillar-card__icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-5.6 5.6a2 2 0 1 0 2.8 2.8l5.6-5.6a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.8-2.8 2.3-2.3z"/>
+                    </svg>
+                  </span>
+                  <h3 class="pillar-card__title">After-Sales Support &amp; Training</h3>
+                  <p class="pillar-card__desc">
+                    Dedicated operator certification, depot-level maintenance programs, and lifecycle sustainment teams embedded with partner agencies.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="carousel__footer">
+            <div class="carousel__dots" data-carousel-dots aria-label="Advantages slide selector"></div>
+            <span class="carousel__counter" data-carousel-counter>01 / 04</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         COMPLIANCE & VERIFICATION SECTION
+         =================================================================== -->
+    <section class="section section--alt" id="compliance" aria-labelledby="heading-compliance">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__copy">
+            <span class="section-kicker">Governance &amp; Export Control</span>
+            <h2 class="section-title" id="heading-compliance">Strict B2G Compliance &amp; Verification</h2>
+            <p class="section-desc">
+              We do not engage in commercial retail sales and are unauthorized to transact with unverified individuals or non-governmental entities.
+            </p>
+          </div>
+        </div>
+
+        <div class="compliance-layout">
+          <div class="compliance-panel reveal">
+            <span class="compliance-panel__badge">Regulatory Mandate</span>
+            <p class="compliance-panel__lead">
+              Every system transfer, demonstration, and technical briefing operates under applicable national defence procurement regulations, statutory export controls, and mandatory End-User Certificate (EUC) verification.
+            </p>
+            <ul class="compliance-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                <span>Zero direct e-commerce, public pricing, or unvetted commercial sales.</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                <span>Mandatory institutional identity and government email domain screening.</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                <span>Direct diplomatic and defence procurement liaison only after verification clearance.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="steps-grid reveal">
+            <div class="step-card">
+              <div class="step-card__num" aria-hidden="true">01</div>
+              <div>
+                <h3 class="step-card__title">Submit Official Enquiry</h3>
+                <p class="step-card__desc">
+                  Authorized personnel submit organization credentials, official government/defence email, designation, and mission scope via the Official Enquiry channel.
+                </p>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-card__num" aria-hidden="true">02</div>
+              <div>
+                <h3 class="step-card__title">Verification by Our Team</h3>
+                <p class="step-card__desc">
+                  Our defence compliance office validates agency legitimacy, statutory export-control eligibility, and official signatory authority before any technical exchange.
+                </p>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-card__num" aria-hidden="true">03</div>
+              <div>
+                <h3 class="step-card__title">Authorized Contact and Briefing</h3>
+                <p class="step-card__desc">
+                  Once verified, our program directors initiate direct contact through cleared procurement channels to arrange tailored capability briefings.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CONTACT SECTION — OFFICIAL ENQUIRY FORM
+         =================================================================== -->
+    <section class="section" id="contact" aria-labelledby="heading-contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__copy">
+            <span class="section-kicker">Official Procurement Desk</span>
+            <h2 class="section-title" id="heading-contact">Official Enquiry</h2>
+            <p class="section-desc">
+              Submit formal institutional enquiries for verification. Consumer and webmail domains (such as Gmail or Yahoo) are automatically rejected.
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <aside class="contact-aside reveal">
+            <div class="protocol-box">
+              <h3 class="protocol-box__title">Verification Protocol Notice</h3>
+              <p>
+                Vanguard Defence Systems is authorized to supply unmanned aerial systems exclusively to sovereign governments, defence forces, and accredited public-safety ministries after formal vetting.
+              </p>
+              <dl class="protocol-meta">
+                <div>
+                  <dt>Channel Classification</dt>
+                  <dd>B2G / Institutional Only</dd>
+                </div>
+                <div>
+                  <dt>Public Pricing / Retail</dt>
+                  <dd>Not Authorized</dd>
+                </div>
+                <div>
+                  <dt>Official Desk</dt>
+                  <dd>procurement@vanguard-defence.example</dd>
+                </div>
+              </dl>
+            </div>
+          </aside>
+
+          <div class="enquiry-card reveal">
+            <form class="enquiry-form" id="official-enquiry-form" novalidate>
+              <div class="form-field">
+                <label class="form-label" for="org-name">Organization Name <span>*</span></label>
+                <input
+                  class="form-input"
+                  id="org-name"
+                  name="organizationName"
+                  type="text"
+                  autocomplete="organization"
+                  placeholder="Ministry of Defence / Naval Aviation Command"
+                  required
+                >
+                <span class="form-error" id="err-org-name" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="department">Department / Unit <span>*</span></label>
+                <input
+                  class="form-input"
+                  id="department"
+                  name="department"
+                  type="text"
+                  placeholder="Unmanned Systems Directorate"
+                  required
+                >
+                <span class="form-error" id="err-department" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="official-email">Official Email <span>*</span></label>
+                <input
+                  class="form-input"
+                  id="official-email"
+                  name="officialEmail"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="officer@agency.gov"
+                  required
+                >
+                <span class="form-hint">Must be an official government, military, or institutional domain.</span>
+                <span class="form-error" id="err-official-email" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="phone">Phone <span>*</span></label>
+                <input
+                  class="form-input"
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  autocomplete="tel"
+                  placeholder="+1 (555) 014-8820"
+                  required
+                >
+                <span class="form-error" id="err-phone" role="alert"></span>
+              </div>
+
+              <div class="form-field form-field--full">
+                <label class="form-label" for="designation">Designation <span>*</span></label>
+                <input
+                  class="form-input"
+                  id="designation"
+                  name="designation"
+                  type="text"
+                  autocomplete="organization-title"
+                  placeholder="Director of Acquisition / Wing Commander / Chief Procurement Officer"
+                  required
+                >
+                <span class="form-error" id="err-designation" role="alert"></span>
+              </div>
+
+              <div class="form-field form-field--full">
+                <label class="form-label" for="requirement">Requirement Description <span>*</span></label>
+                <textarea
+                  class="form-textarea"
+                  id="requirement"
+                  name="requirement"
+                  placeholder="Outline operational mission profile, deployment environment, and verification point of contact (no classified details)."
+                  required
+                ></textarea>
+                <span class="form-error" id="err-requirement" role="alert"></span>
+              </div>
+
+              <label class="form-checkbox" for="authorized-confirm">
+                <input id="authorized-confirm" name="authorizedConfirm" type="checkbox" required>
+                <span>
+                  I confirm that I represent an authorized defence or government entity and acknowledge that no transaction or technical briefing occurs without prior verification by Vanguard Defence Systems.
+                </span>
+              </label>
+              <span class="form-error form-field--full" id="err-authorized-confirm" role="alert"></span>
+
+              <div class="form-actions">
+                <span class="form-hint">All submissions undergo compliance verification prior to contact.</span>
+                <button class="btn btn--primary" type="submit">Submit Official Enquiry</button>
+              </div>
+            </form>
+
+            <div class="form-confirmation" id="form-confirmation" role="status" aria-live="polite">
+              <h3>Thank you. Our team will contact verified enquiries directly.</h3>
+              <p>
+                Your official enquiry has been logged for compliance screening. Approved representatives will be contacted via official institutional channels.
+              </p>
+              <div class="form-confirmation__meta" id="confirmation-meta"></div>
+              <button class="btn btn--outline btn--sm" id="form-reset-btn" type="button" style="margin-top: 1rem;">
+                Submit Another Official Enquiry
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="#home">
+            <span class="brand__mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 2L3 10l9 3 9-3-9-8z"/>
+                <path d="M12 13v9"/>
+                <path d="M7 18l5 4 5-4"/>
+              </svg>
+            </span>
+            <span class="brand__text">
+              <span class="brand__name">Vanguard Defence Systems</span>
+              <span class="brand__sub">Placeholder Corporate Identity</span>
+            </span>
+          </a>
+          <p class="footer-disclaimer">
+            Legal Disclaimer: This platform serves strictly as an informational overview for accredited government and defence procurement entities. No unmanned systems are sold publicly, and Vanguard Defence Systems is not authorized to engage commercially with unverified third parties.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <div class="footer-nav">
+            <button class="footer-link-btn" type="button" data-modal-open="privacy-modal">Privacy Policy</button>
+            <button class="footer-link-btn" type="button" data-modal-open="credits-modal">Image Credits</button>
+            <a class="footer-link-btn" href="./CREDITS.md" target="_blank" rel="noopener">Credits Document</a>
+          </div>
+          <!-- Contact Email Placeholder -->
+          <a class="footer-email" href="mailto:procurement@vanguard-defence.example">procurement@vanguard-defence.example</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="copyright-year">2026</span> Vanguard Defence Systems. All rights reserved.</span>
+        <span>Restricted B2G Defence Communications Portal</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Privacy Policy Modal -->
+  <div class="modal" id="privacy-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+    <div class="modal__dialog">
+      <div class="modal__header">
+        <h2 class="modal__title" id="privacy-title">Privacy &amp; Verification Data Policy</h2>
+        <button class="modal__close" type="button" data-modal-close aria-label="Close privacy policy dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <p>
+          Vanguard Defence Systems collects official organizational contact information solely to verify government and defence procurement eligibility under applicable export-control and national security compliance frameworks.
+        </p>
+        <p>
+          Submitted institutional credentials are never shared with commercial marketing entities, sold to third parties, or used for public solicitation. Users are advised not to include classified operational data within initial web enquiry fields.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Credits Modal -->
+  <div class="modal" id="credits-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="credits-title">
+    <div class="modal__dialog">
+      <div class="modal__header">
+        <h2 class="modal__title" id="credits-title">Image &amp; 3D Asset Credits</h2>
+        <button class="modal__close" type="button" data-modal-close aria-label="Close image credits dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <p>
+          All visual media and 3D assets are served locally from verified public-domain or open commercial-compatible sources. Full licensing metadata is also maintained in <a href="./CREDITS.md" target="_blank" rel="noopener">CREDITS.md</a>.
+        </p>
+        <div class="credits-list" id="credits-list-container"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./scripts/main.js"></script>
+</body>
+</html>

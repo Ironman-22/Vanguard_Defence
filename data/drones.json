@@ -1,0 +1,474 @@
+{
+  "priceDisclaimer": "Indicative ranges only. Final quote depends on quantity, training, support and buyer verification.",
+  "hero": {
+    "id": "hero-hale",
+    "name": "VG Condor · Strategic HALE Platform",
+    "viewerType": "sequence",
+    "sequenceManifestUrl": "./assets/360/manifest.json",
+    "modelUrl": "./assets/models/global-hawk.glb",
+    "proceduralType": "fixed-wing",
+    "hotspots": [
+      {
+        "id": "fuselage",
+        "label": "Fuselage",
+        "detail": "Aerodynamic composite airframe housing autonomous avionics and environmental protection.",
+        "pos": [0, 0.05, 0.25]
+      },
+      {
+        "id": "wings",
+        "label": "Wings",
+        "detail": "High-aspect-ratio laminar wings engineered for sustained long-endurance cruise efficiency.",
+        "pos": [1.1, 0.02, 0.0]
+      },
+      {
+        "id": "camera",
+        "label": "Camera",
+        "detail": "Lower sensor bay designed for multi-spectral optical and environmental monitoring.",
+        "pos": [0, -0.22, 0.68]
+      },
+      {
+        "id": "antenna",
+        "label": "Antenna",
+        "detail": "Dorsal satellite and beyond-line-of-sight communications fairing.",
+        "pos": [0, 0.34, 0.4]
+      }
+    ]
+  },
+  "drones": [
+    {
+      "id": "vg-sentinel",
+      "name": "VG Sentinel",
+      "subtitle": "Surveillance Quadcopter",
+      "categoryBadge": "ISR · Surveillance Quadcopter",
+      "navCategory": "ISR",
+      "filterGroup": "isr",
+      "priceRange": "Rs 8 to 25 Lakh",
+      "priceLabel": "Starting range, per unit",
+      "roleSummary": "Tactical multi-sensor quadcopter engineered for persistent local observation, rapid perimeter verification, and day-night situational awareness across bases, borders, and coastal outposts.",
+      "bestFor": "Front-line observation, perimeter monitoring, and quick local reconnaissance",
+      "tags": ["Optical ISR", "Perimeter Overwatch", "Rapid Deploy"],
+      "domains": ["land", "sea", "air"],
+      "missions": ["surveillance", "airspace", "rd"],
+      "forces": ["army", "navy", "air-force", "border-security", "disaster-response", "defence-rd"],
+      "viewerType": "procedural",
+      "proceduralType": "quadcopter",
+      "thumbnail": "./assets/images/drone-surveillance.webp",
+      "simProfile": {
+        "shortName": "VG Sentinel",
+        "speed": 72,
+        "sensorRadius": 125,
+        "batteryDrain": 1.15,
+        "role": "surveillance"
+      },
+      "hotspots": [
+        { "id": "camera", "label": "Camera", "detail": "Stabilized electro-optical and infrared imaging gimbal for horizon-locked observation.", "pos": [0, -0.22, 0.42] },
+        { "id": "rotors", "label": "Rotors", "detail": "Four counter-rotating brushless rotor assemblies delivering agile hover and vertical control.", "pos": [0.78, 0.16, 0.78] },
+        { "id": "antenna", "label": "Antenna", "detail": "Dual encrypted telemetry and GNSS positioning mast mounted above avionics deck.", "pos": [0.16, 0.28, -0.35] },
+        { "id": "fuselage", "label": "Fuselage", "detail": "Weather-sealed carbon-composite core protecting flight controller and power bus.", "pos": [0, 0.05, 0] }
+      ]
+    },
+    {
+      "id": "vg-falcon",
+      "name": "VG Falcon",
+      "subtitle": "Micro Hand-Launched",
+      "categoryBadge": "Tactical · Micro Hand-Launched",
+      "navCategory": "Tactical",
+      "filterGroup": "tactical",
+      "priceRange": "Rs 2 to 8 Lakh",
+      "priceLabel": "Starting range, per unit",
+      "roleSummary": "Lightweight, field-packable hand-launched drone built for forward squads and special operations teams needing immediate terrain visibility over ridges and urban terrain.",
+      "bestFor": "Small-team scouting, rugged terrain patrols, and rapid backpack deployment",
+      "tags": ["Man-Portable", "Hand-Launched", "Low Acoustic"],
+      "domains": ["land", "air"],
+      "missions": ["scouting", "surveillance"],
+      "forces": ["army", "special-forces"],
+      "viewerType": "procedural",
+      "proceduralType": "micro",
+      "thumbnail": "./assets/images/drone-tactical.webp",
+      "simProfile": {
+        "shortName": "VG Falcon",
+        "speed": 85,
+        "sensorRadius": 90,
+        "batteryDrain": 1.35,
+        "role": "micro"
+      },
+      "hotspots": [
+        { "id": "wings", "label": "Wings", "detail": "Modular snap-fit wings built for compact backpack transport and rapid field assembly.", "pos": [0.85, 0.04, 0.05] },
+        { "id": "camera", "label": "Camera", "detail": "Recessed belly micro-gimbal providing forward and nadir optical feeds.", "pos": [0, -0.1, 0.45] },
+        { "id": "rotors", "label": "Rotors", "detail": "Rear folding pusher propeller minimized for low acoustic signature.", "pos": [0, 0.06, -0.78] },
+        { "id": "fuselage", "label": "Fuselage", "detail": "Reinforced composite nose absorbing unimproved terrain belly landings.", "pos": [0, 0.04, 0.25] }
+      ]
+    },
+    {
+      "id": "vg-talon",
+      "name": "VG Talon",
+      "subtitle": "Strike / Loitering-Munition Class",
+      "categoryBadge": "Strike · General Category Only",
+      "navCategory": "Strike",
+      "filterGroup": "strike",
+      "priceRange": "Rs 30 Lakh to 1.5 Crore",
+      "priceLabel": "Starting range, per unit",
+      "roleSummary": "Public overview category representing regulated defence-class loitering unmanned platforms designed exclusively for accredited sovereign military procurement programs.",
+      "bestFor": "Regulated sovereign military procurement programs only",
+      "complianceNote": "Available only to authorized defence entities, subject to export control regulations.",
+      "tags": ["Regulated Defence", "Export Controlled", "Autonomous Flight"],
+      "domains": ["land", "air"],
+      "missions": [],
+      "forces": ["army"],
+      "viewerType": "procedural",
+      "proceduralType": "strike",
+      "thumbnail": "./assets/images/serve-air-force.webp",
+      "hotspots": [
+        { "id": "fuselage", "label": "Fuselage", "detail": "Low-drag blended airframe engineered for stable aerodynamic flight.", "pos": [0, 0.06, 0.1] },
+        { "id": "wings", "label": "Wings", "detail": "Swept deployable flight surfaces stowing compactly during transport.", "pos": [0.8, 0.02, -0.05] },
+        { "id": "camera", "label": "Camera", "detail": "Forward optical sensor aperture supporting flight navigation and situational verification.", "pos": [0, 0.0, 0.88] },
+        { "id": "antenna", "label": "Antenna", "detail": "Conformal rear link antenna maintaining encrypted command telemetry.", "pos": [0, 0.16, -0.55] }
+      ]
+    },
+    {
+      "id": "vg-raptor",
+      "name": "VG Raptor",
+      "subtitle": "Robotic Bird",
+      "categoryBadge": "Bio-Inspired · Robotic Bird",
+      "navCategory": "Bio-Inspired",
+      "filterGroup": "bio-inspired",
+      "priceRange": "Rs 15 to 50 Lakh",
+      "priceLabel": "Starting range, per unit",
+      "roleSummary": "Biomimetic unmanned system utilizing articulated flapping-wing flight for discreet perimeter observation, natural acoustic blending, and defence research.",
+      "bestFor": "Discreet aerial observation along sensitive perimeters and R&D trials",
+      "complianceNote": "Biomimetic unmanned system engineered for discreet observation and aerospace research.",
+      "tags": ["Biomimetic Flight", "Discreet Observation", "Acoustic Blend"],
+      "domains": ["land", "air"],
+      "missions": ["scouting", "surveillance", "rd"],
+      "forces": ["border-security", "special-forces", "defence-rd"],
+      "viewerType": "procedural",
+      "proceduralType": "bio-bird",
+      "thumbnail": "./assets/images/serve-special-forces.webp",
+      "simProfile": {
+        "shortName": "VG Raptor",
+        "speed": 65,
+        "sensorRadius": 98,
+        "batteryDrain": 0.9,
+        "role": "bio"
+      },
+      "hotspots": [
+        { "id": "wings", "label": "Wings", "detail": "Articulated multi-joint flapping wings mimicking natural avian lift and glide.", "pos": [0.82, 0.14, 0.08] },
+        { "id": "camera", "label": "Camera", "detail": "Miniaturized forward optical head stabilized against wingbeat motion.", "pos": [0, 0.14, 0.72] },
+        { "id": "fuselage", "label": "Fuselage", "detail": "Sculpted lightweight shell concealing micro-actuators and power pack.", "pos": [0, 0.04, 0.1] },
+        { "id": "antenna", "label": "Antenna", "detail": "Tail-integrated low-profile RF transceiver element.", "pos": [0, 0.08, -0.78] }
+      ]
+    },
+    {
+      "id": "vg-mantis",
+      "name": "VG Mantis",
+      "subtitle": "Insect-Sized",
+      "categoryBadge": "Bio-Inspired · Insect-Sized",
+      "navCategory": "Bio-Inspired",
+      "filterGroup": "bio-inspired",
+      "priceRange": "Rs 20 to 60 Lakh",
+      "priceLabel": "Starting range, per unit",
+      "roleSummary": "Ultra-compact biomimetic micro-aerial platform built for discreet close-quarters site scouting, confined interior inspection, and micro-flight research.",
+      "bestFor": "Indoor/confined site scouting and micro-scale biomimetic R&D",
+      "complianceNote": "Biomimetic unmanned system engineered for discreet observation and aerospace research.",
+      "tags": ["Micro-Scale", "Confined Access", "Biomimetic Research"],
+      "domains": ["land", "air"],
+      "missions": ["scouting", "rd"],
+      "forces": ["special-forces", "defence-rd"],
+      "viewerType": "procedural",
+      "proceduralType": "bio-insect",
+      "thumbnail": "./assets/images/serve-rd.webp",
+      "hotspots": [
+        { "id": "wings", "label": "Wings", "detail": "High-frequency dual-pair translucent membrane wings for precision hover.", "pos": [0.72, 0.18, 0.16] },
+        { "id": "camera", "label": "Camera", "detail": "Wide-field micro-optical sensor cluster mounted inside the forward head pod.", "pos": [0, 0.08, 0.75] },
+        { "id": "fuselage", "label": "Fuselage", "detail": "Micro-carbon thorax and segmented tail balancing agile indoor flight.", "pos": [0, 0.03, 0] },
+        { "id": "antenna", "label": "Antenna", "detail": "Hair-thin trailing telemetry filament for short-range relay.", "pos": [0, 0.16, -0.68] }
+      ]
+    },
+    {
+      "id": "vg-shadowhound",
+      "name": "VG ShadowHound",
+      "subtitle": "Animal-Shaped Robotic Dog",
+      "categoryBadge": "Bio-Inspired · Quadruped",
+      "navCategory": "Bio-Inspired",
+      "filterGroup": "bio-inspired",
+      "priceRange": "Rs 25 to 80 Lakh",
+      "priceLabel": "Starting range, per unit",
+      "roleSummary": "Biomimetic legged unmanned platform built for discreet ground scouting, multi-terrain facility inspection, and autonomous sensor testing across stairs and rubble.",
+      "bestFor": "Discreet ground scouting, rough-terrain inspection, and sensor integration R&D",
+      "complianceNote": "Biomimetic unmanned system engineered for discreet observation and aerospace research.",
+      "tags": ["All-Terrain Mobility", "Discreet Recon", "Sensor Research"],
+      "domains": ["land"],
+      "missions": ["scouting", "rd"],
+      "forces": ["special-forces", "defence-rd"],
+      "viewerType": "procedural",
+      "proceduralType": "bio-animal",
+      "thumbnail": "./assets/images/serve-army.webp",
+      "hotspots": [
+        { "id": "camera", "label": "Camera", "detail": "Forward optical and depth-sensing perception bar for obstacle mapping.", "pos": [0, 0.18, 0.75] },
+        { "id": "fuselage", "label": "Fuselage", "detail": "Articulated chassis housing dual-redundant compute and high-torque drives.", "pos": [0, 0.16, 0] },
+        { "id": "antenna", "label": "Antenna", "detail": "Dorsal mesh-network transceiver bridging subterranean and surface links.", "pos": [0, 0.42, -0.25] }
+      ]
+    },
+    {
+      "id": "vg-condor",
+      "name": "VG Condor",
+      "subtitle": "Long-Endurance Fixed-Wing",
+      "categoryBadge": "ISR · Long-Endurance Fixed-Wing",
+      "navCategory": "ISR",
+      "filterGroup": "isr",
+      "priceRange": "Rs 1 to 4 Crore",
+      "priceLabel": "Starting range, per unit",
+      "roleSummary": "High-aspect-ratio fixed-wing aerospace platform built for wide-area border corridor patrol, high-altitude monitoring, and persistent communications relay.",
+      "bestFor": "Wide-area strategic surveillance and long-duration border corridor monitoring",
+      "tags": ["High Altitude", "Extended Endurance", "Strategic Relay"],
+      "domains": ["air", "land", "sea"],
+      "missions": ["surveillance"],
+      "forces": ["air-force", "border-security"],
+      "viewerType": "glb",
+      "modelUrl": "./assets/models/global-hawk.glb",
+      "proceduralType": "fixed-wing",
+      "thumbnail": "./assets/images/drone-fixed-wing.webp",
+      "simProfile": {
+        "shortName": "VG Condor",
+        "speed": 135,
+        "sensorRadius": 175,
+        "batteryDrain": 0.65,
+        "role": "fixed-wing"
+      },
+      "hotspots": [
+        { "id": "wings", "label": "Wings", "detail": "High-aspect-ratio wings maximizing lift-to-drag efficiency at high altitude.", "pos": [1.05, 0.02, 0.0] },
+        { "id": "fuselage", "label": "Fuselage", "detail": "Pressurized avionics bay and dorsal propulsion nacelle.", "pos": [0, 0.14, 0.2] },
+        { "id": "camera", "label": "Camera", "detail": "Belly wide-area optical and synthetic-aperture sensing compartment.", "pos": [0, -0.22, 0.62] },
+        { "id": "antenna", "label": "Antenna", "detail": "Forward radome enclosing satellite command and data-relay array.", "pos": [0, 0.28, 0.55] }
+      ]
+    },
+    {
+      "id": "vg-skylift",
+      "name": "VG SkyLift",
+      "subtitle": "VTOL",
+      "categoryBadge": "Tactical · Runway-Free VTOL",
+      "navCategory": "Tactical",
+      "filterGroup": "tactical",
+      "priceRange": "Rs 60 Lakh to 2.5 Crore",
+      "priceLabel": "Starting range, per unit",
+      "roleSummary": "Runway-independent vertical takeoff and landing lift-plus-cruise platform built for ship decks, disaster zones, and confined forward operating bases.",
+      "bestFor": "Ship-launched naval observation, disaster search, and runway-free deployments",
+      "tags": ["Runway-Free", "Hybrid Transition", "Naval & Forward"],
+      "domains": ["sea", "land", "air"],
+      "missions": ["surveillance", "logistics"],
+      "forces": ["navy", "disaster-response"],
+      "viewerType": "procedural",
+      "proceduralType": "vtol",
+      "thumbnail": "./assets/images/drone-vtol.webp",
+      "simProfile": {
+        "shortName": "VG SkyLift",
+        "speed": 105,
+        "sensorRadius": 140,
+        "batteryDrain": 0.9,
+        "role": "vtol"
+      },
+      "hotspots": [
+        { "id": "rotors", "label": "Rotors", "detail": "Four vertical lift rotors plus rear cruise propeller enabling seamless hover-to-wing transition.", "pos": [0.65, 0.22, 0.55] },
+        { "id": "wings", "label": "Wings", "detail": "Twin-boom fixed wings sustaining efficient forward patrol speed.", "pos": [1.05, 0.06, -0.05] },
+        { "id": "camera", "label": "Camera", "detail": "Chin-mounted stabilized gimbal housing electro-optical and thermal optics.", "pos": [0, -0.18, 0.65] },
+        { "id": "fuselage", "label": "Fuselage", "detail": "Central composite fuselage integrating modular mission payload rails.", "pos": [0, 0.06, 0.08] }
+      ]
+    },
+    {
+      "id": "vg-carrier",
+      "name": "VG Carrier",
+      "subtitle": "Logistics and Cargo",
+      "categoryBadge": "Logistics · Cargo Drone",
+      "navCategory": "Logistics",
+      "filterGroup": "logistics",
+      "priceRange": "Rs 30 Lakh to 1.2 Crore",
+      "priceLabel": "Starting range, per unit",
+      "roleSummary": "Autonomous heavy-lift unmanned rotorcraft engineered to transport medical supplies, rations, and critical equipment to remote outposts and disaster sites.",
+      "bestFor": "Remote post resupply and emergency relief logistics without crew risk",
+      "tags": ["Autonomous Resupply", "All-Weather Lift", "Modular Pod"],
+      "domains": ["land", "sea"],
+      "missions": ["logistics"],
+      "forces": ["army", "disaster-response"],
+      "viewerType": "procedural",
+      "proceduralType": "cargo",
+      "thumbnail": "./assets/images/drone-logistics.webp",
+      "simProfile": {
+        "shortName": "VG Carrier",
+        "speed": 78,
+        "sensorRadius": 85,
+        "batteryDrain": 1.05,
+        "role": "cargo"
+      },
+      "hotspots": [
+        { "id": "rotors", "label": "Rotors", "detail": "Coaxial heavy-lift rotor pairs engineered for high-density-altitude thrust.", "pos": [0.85, 0.34, 0.72] },
+        { "id": "fuselage", "label": "Fuselage", "detail": "Structural frame with quick-release underslung logistics container module.", "pos": [0, -0.14, 0] },
+        { "id": "camera", "label": "Camera", "detail": "Downward landing-zone optical array for obstacle-free autonomous drops.", "pos": [0, -0.26, 0.52] },
+        { "id": "antenna", "label": "Antenna", "detail": "Redundant telemetry mast supporting beyond-line-of-sight dispatch.", "pos": [0, 0.38, -0.4] }
+      ]
+    },
+    {
+      "id": "vg-marlin",
+      "name": "VG Marlin",
+      "subtitle": "Maritime Patrol",
+      "categoryBadge": "Maritime · Oceanic Patrol",
+      "navCategory": "Maritime",
+      "filterGroup": "maritime",
+      "priceRange": "Rs 50 Lakh to 2 Crore",
+      "priceLabel": "Starting range, per unit",
+      "roleSummary": "Corrosion-hardened long-range unmanned aircraft built for coastal surveillance, exclusive economic zone monitoring, and offshore search coordination.",
+      "bestFor": "Coastal patrol, offshore fleet support, and wide-area oceanic monitoring",
+      "tags": ["Oceanic Endurance", "Surface Radar", "EEZ Monitoring"],
+      "domains": ["sea", "air"],
+      "missions": ["surveillance"],
+      "forces": ["navy"],
+      "viewerType": "procedural",
+      "proceduralType": "maritime",
+      "thumbnail": "./assets/images/drone-maritime.webp",
+      "simProfile": {
+        "shortName": "VG Marlin",
+        "speed": 122,
+        "sensorRadius": 165,
+        "batteryDrain": 0.72,
+        "role": "maritime"
+      },
+      "hotspots": [
+        { "id": "wings", "label": "Wings", "detail": "Salt-fog sealed gull wings providing extended endurance across open-ocean conditions.", "pos": [1.1, 0.14, -0.05] },
+        { "id": "camera", "label": "Camera", "detail": "Belly maritime surface-monitoring radome and stabilized optical turret.", "pos": [0, -0.24, 0.48] },
+        { "id": "fuselage", "label": "Fuselage", "detail": "Marine-grade composite hull with anti-corrosion avionics sealing.", "pos": [0, 0.04, 0] },
+        { "id": "antenna", "label": "Antenna", "detail": "Dorsal maritime satellite communications fairing.", "pos": [0, 0.28, 0.35] }
+      ]
+    },
+    {
+      "id": "vg-aegis",
+      "name": "VG Aegis",
+      "subtitle": "Counter-Drone & Airspace Protection",
+      "categoryBadge": "Counter-Drone · Airspace Monitoring",
+      "navCategory": "Counter-Drone",
+      "filterGroup": "counter-drone",
+      "priceRange": "Rs 1 to 5 Crore",
+      "priceLabel": "Starting range, per unit",
+      "roleSummary": "Autonomous wide-area airspace monitoring and counter-UAS detection system designed to spot, classify, and alert command posts to unauthorized aerial tracks around airbases and sensitive borders.",
+      "bestFor": "Airbase airspace protection, perimeter intrusion detection, and early warning",
+      "tags": ["Airspace Detection", "Track Alerting", "Perimeter Shield"],
+      "domains": ["air", "land"],
+      "missions": ["airspace", "surveillance"],
+      "forces": ["air-force", "border-security"],
+      "viewerType": "procedural",
+      "proceduralType": "counter-drone",
+      "thumbnail": "./assets/images/serve-border.webp",
+      "simProfile": {
+        "shortName": "VG Aegis",
+        "speed": 92,
+        "sensorRadius": 195,
+        "batteryDrain": 0.78,
+        "role": "counter-drone"
+      },
+      "hotspots": [
+        { "id": "antenna", "label": "Antenna", "detail": "Multi-band RF direction-finding and radar sensor ring for 360-degree airspace awareness.", "pos": [0, 0.38, 0] },
+        { "id": "camera", "label": "Camera", "detail": "High-speed optical and thermal verification dome tracking aerial movement.", "pos": [0, 0.14, 0.56] },
+        { "id": "fuselage", "label": "Fuselage", "detail": "Hardened sensor-relay fuselage integrating encrypted command-post uplinks.", "pos": [0, -0.08, 0] },
+        { "id": "rotors", "label": "Rotors", "detail": "Shrouded lift units maintaining steady elevated airspace surveillance stations.", "pos": [0.76, 0.12, 0.72] }
+      ]
+    }
+  ],
+  "forces": [
+    {
+      "id": "army",
+      "name": "Army",
+      "title": "Army Unmanned Operations",
+      "image": "./assets/images/serve-army.webp",
+      "needsSummary": "For front-line observation, small-team scouting and supply to remote posts.",
+      "overview": "Ground commands require rugged, rapid-deployable unmanned systems capable of operating from unimproved terrain to extend brigade visibility, verify convoy corridors, and deliver critical stores to forward positions.",
+      "recommendedIds": ["vg-sentinel", "vg-falcon", "vg-talon", "vg-carrier"],
+      "howItHelps": [
+        "Provides immediate aerial observation ahead of mobile ground units and perimeter posts.",
+        "Equips small foot-patrol teams with backpack-portable scouting without specialized runway support.",
+        "Automates supply deliveries to high-altitude or isolated garrisons without risking personnel."
+      ]
+    },
+    {
+      "id": "navy",
+      "name": "Navy",
+      "title": "Naval & Maritime Unmanned Operations",
+      "image": "./assets/images/serve-navy.webp",
+      "needsSummary": "For coastal and offshore patrol and ship-launched observation.",
+      "overview": "Naval forces operate across vast sea lanes and confined flight decks where salt-air resilience, compact vertical launch capability, and persistent surface awareness extend fleet protection beyond shipboard radar horizons.",
+      "recommendedIds": ["vg-marlin", "vg-skylift", "vg-sentinel"],
+      "howItHelps": [
+        "Maintains continuous coastal and exclusive economic zone patrol over extended oceanic distances.",
+        "Launches and recovers vertically from naval vessel decks without requiring catapults or arrestor gear.",
+        "Delivers stabilized optical and thermal surface monitoring for fleet perimeter safety."
+      ]
+    },
+    {
+      "id": "air-force",
+      "name": "Air Force",
+      "title": "Air Force Surveillance & Airspace Protection",
+      "image": "./assets/images/serve-air-force.webp",
+      "needsSummary": "For wide-area monitoring and airbase airspace protection.",
+      "overview": "Air commands need persistent high-altitude strategic coverage across broad corridors alongside reliable low-altitude airspace monitoring to detect unauthorized aerial activity around airbases and radar installations.",
+      "recommendedIds": ["vg-condor", "vg-aegis", "vg-sentinel"],
+      "howItHelps": [
+        "Sustains long-duration wide-area corridor monitoring and high-altitude communications relay.",
+        "Monitors airbase approach corridors continuously to detect and log unauthorized aerial tracks early.",
+        "Supports rapid perimeter inspection across runways, hangars, and flight-line infrastructure."
+      ]
+    },
+    {
+      "id": "border-security",
+      "name": "Border Security",
+      "title": "Border Security & Frontier Surveillance",
+      "image": "./assets/images/serve-border.webp",
+      "needsSummary": "For perimeter monitoring and intrusion detection.",
+      "overview": "Frontier agencies patrol expansive mountain, desert, riverine, and forested borders day and night, requiring persistent detection layers that alert command outposts rapidly without staffing every kilometer physically.",
+      "recommendedIds": ["vg-sentinel", "vg-condor", "vg-raptor", "vg-aegis"],
+      "howItHelps": [
+        "Delivers continuous day-and-night frontier observation across terrain inaccessible to ground vehicles.",
+        "Combines long-endurance corridor patrol with discreet low-signature observation near sensitive zones.",
+        "Flags unauthorized perimeter movement and low-altitude aerial crossings directly to command posts."
+      ]
+    },
+    {
+      "id": "special-forces",
+      "name": "Special Forces",
+      "title": "Special Operations & Discreet Scouting",
+      "image": "./assets/images/serve-special-forces.webp",
+      "needsSummary": "For discreet close-range observation and site scouting.",
+      "overview": "Specialized units operating in austere or complex environments depend on quiet, compact, and biomimetic unmanned tools that fit inside standard kit and reveal immediate route and structural conditions before entry.",
+      "recommendedIds": ["vg-falcon", "vg-raptor", "vg-mantis", "vg-shadowhound"],
+      "howItHelps": [
+        "Enables rapid hand-launched over-the-hill scouting within minutes of team arrival.",
+        "Utilizes biomimetic avian and micro-scale airframes for discreet observation with minimal acoustic presence.",
+        "Navigates stairs, rubble, and interior structures using rugged legged ground reconnaissance units."
+      ]
+    },
+    {
+      "id": "disaster-response",
+      "name": "Disaster Response",
+      "title": "Disaster Response & Civil Relief Operations",
+      "image": "./assets/images/serve-disaster.webp",
+      "needsSummary": "For search and rescue and emergency supply delivery.",
+      "overview": "Emergency response ministries and coast guard agencies require reliable unmanned platforms that operate in washed-out infrastructure zones to locate survivors thermally and deliver urgent medical and communication supplies.",
+      "recommendedIds": ["vg-skylift", "vg-carrier", "vg-sentinel"],
+      "howItHelps": [
+        "Deploys vertically from blocked roads, rooftops, or flood-affected clearings without airstrips.",
+        "Transports emergency rations, water, and medical kits rapidly to cut-off communities.",
+        "Scans wide disaster footprints thermally to coordinate search-and-rescue teams accurately."
+      ]
+    },
+    {
+      "id": "defence-rd",
+      "name": "Defence R&D",
+      "title": "Defence R&D & Evaluation Programs",
+      "image": "./assets/images/serve-rd.webp",
+      "needsSummary": "For testing, evaluation and custom development.",
+      "overview": "Sovereign defence laboratories and test ranges need modular airframes, biomimetic testbeds, and open telemetry architectures to evaluate autonomous navigation, multi-sensor payloads, and swarm coordination safely.",
+      "recommendedIds": ["vg-raptor", "vg-mantis", "vg-shadowhound", "vg-sentinel"],
+      "howItHelps": [
+        "Provides configurable aerial, biomimetic, and legged platforms for sovereign autonomy trials.",
+        "Supports modular sensor-bay integration and repeatable flight-test telemetry logging.",
+        "Enables controlled evaluation of indoor, outdoor, and multi-domain unmanned coordination."
+      ]
+    }
+  ]
+}
